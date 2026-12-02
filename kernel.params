@@ -1,0 +1,2 @@
+# SigmaOS kernel boot parameters for Ubuntu-based distributions
+root=UUID=__ROOT_UUID__ ro quiet splash
