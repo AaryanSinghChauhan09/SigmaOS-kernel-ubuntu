@@ -1,6 +1,6 @@
 ---
 name: sigmaos-kernel-ubuntu-maintenance
-description: Maintain SigmaOS-kernel-ubuntu (sigmaos): Ubuntu kernel meta-component for SigmaOS fallback compatibility.
+description: "Maintain SigmaOS-kernel-ubuntu (sigmaos): Ubuntu kernel meta-component for SigmaOS fallback compatibility."
 ---
 
 # SigmaOS-kernel-ubuntu Maintenance & Parity Skill
