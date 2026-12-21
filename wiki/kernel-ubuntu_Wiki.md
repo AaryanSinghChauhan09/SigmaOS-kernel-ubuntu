@@ -1,6 +1,6 @@
 # SigmaOS-kernel-ubuntu Component Wiki
 
-Ubuntu kernel meta-component for SigmaOS fallback compatibility.
+Ubuntu kernel meta-component for SigmaOS fallback compatibility
 
 ## Overview
 
