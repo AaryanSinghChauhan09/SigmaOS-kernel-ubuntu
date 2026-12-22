@@ -11,6 +11,15 @@ Machine-readable rules for AI agents working in this repository.
 - Follow SOLID, DRY, KISS, YAGNI; fail-fast errors; secure defaults.
 - Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+```
+
 ## Repository Skill
 
 - Read `.agents/skills/sigmaos-kernel-ubuntu-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
