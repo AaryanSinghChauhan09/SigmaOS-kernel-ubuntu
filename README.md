@@ -20,10 +20,7 @@ off a named variant without touching the core kernel repos.
 ## Build & Test
 
 ```sh
-cargo build
-cargo test
-cargo clippy -- -D warnings
-cargo fmt --check
+(no build recipe — see AGENTS.md)
 ```
 
 Part of the SigmaOS multi-repository component ecosystem.
