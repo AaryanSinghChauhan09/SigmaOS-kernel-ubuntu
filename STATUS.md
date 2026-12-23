@@ -61,6 +61,13 @@ Architectural and reliability patterns inspired by mature open-source components
 2. Add QEMU/OVMF hardware-in-the-loop and fault-injection tests covering corrupted metadata and partial-write recovery.
 3. Integrate cleanly with `SigmaOS-system` and `SigmaOS-ISO` boot profiles for end-to-end verified boot.
 
+### Debian-Track Readiness (Debian/Mint-style stability)
+
+Ubuntu is Debian-derived; the trixie edition's kernel strategy
+(`linux-image` packages via apt, `trixie-sigmaos` suite) should reuse
+this component's meta-package layout where compatible. Keep kernel
+ABI/config assumptions documented per track.
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
