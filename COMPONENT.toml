@@ -8,6 +8,7 @@ kind = "kernel"
 version = "6.8.0-generic"
 format = "deb-pkg"
 id = "sigmaos-kernel-ubuntu"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "Ubuntu kernel meta-component for SigmaOS fallback compatibility."
 
