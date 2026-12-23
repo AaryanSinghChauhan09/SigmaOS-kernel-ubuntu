@@ -14,10 +14,7 @@ Machine-readable rules for AI agents working in this repository.
 ## Build & Test
 
 ```sh
-cargo build
-cargo test
-cargo clippy -- -D warnings
-cargo fmt --check
+true  # no build step — implementation pending
 ```
 
 ## Repository Skill
