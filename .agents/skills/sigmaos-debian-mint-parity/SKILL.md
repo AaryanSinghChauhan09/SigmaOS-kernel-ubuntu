@@ -1,6 +1,6 @@
 ---
 name: sigmaos-debian-mint-parity
-description: Debian trixie and Linux Mint parity rules for SigmaOS-kernel-ubuntu (sigmaos, Shell).
+description: Debian trixie and Linux Mint parity rules for SigmaOS-kernel-ubuntu (sigmaos, Rust).
 ---
 
 # SigmaOS-kernel-ubuntu — Debian & Linux Mint Parity Skill
@@ -11,7 +11,7 @@ Apply this skill when aligning `SigmaOS-kernel-ubuntu` (`Kernel, Bootloader & Ha
 
 - **Debian Benchmark:** Debian `linux-image` / `initramfs-tools` / GRUB2 `trixie` packaging & `usrmerge` layout
 - **Linux Mint Benchmark:** Arch `mkinitcpio`/UKI, CachyOS BORE/LTO scheduler tuning, Mint `mintdrivers`, Pop!_OS `kernelstub`/`system76-power`, and Gentoo `dist-kernel`
-- **Contract:** `provides`: `kernel` · `depends_on`: none
+- **Contract:** `provides`: `kernel`, `ubuntu-kernel-profile`, `initramfs-plan`, `kernel-cmdline` · `depends_on`: none
 
 ## 2. Packaging, FHS & Identity Rules
 
