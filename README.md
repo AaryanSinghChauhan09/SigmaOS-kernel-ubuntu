@@ -1,38 +1,58 @@
 # SigmaOS-kernel-ubuntu
 
-**Scaffold component** — a placeholder kernel-variant slot for
-Ubuntu-compatible systems. The binary exposes a trivial `State`
-machine (`start`/`stop`, `running` flag) plus a version print; it
-does **not** build or boot a kernel.
+Ubuntu kernel meta-component — apt package plan, initramfs-tools
+modules, kernel command line. Ubuntu member of the
+`SigmaOS-kernel-<distro>` variant family (first real implementations:
+this repo and `SigmaOS-kernel-arch`).
 
-The real kernel work lives in
-[SigmaOS-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel)
-(build) and
-[SigmaOS-kernel-image](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-image)
-(image assembly). This repo exists so distro-compat profiles can hang
-off a named variant without touching the core kernel repos.
+- **Category:** sigmaos / kernel
+- **Engine:** kernel-ubuntu
+- **Language:** Rust
+- **Provides:** kernel, ubuntu-kernel-profile, initramfs-plan, kernel-cmdline
 
-## Library
+## What it does
 
-- `State { running }` — `new()`, `start()`, `stop()` (errors on
-  double-start / stop-when-stopped)
+- **`UBUNTU_KERNEL_PACKAGES`** — ordered `apt-get install` set:
+  `linux-image-generic linux-headers-generic linux-modules-extra
+  initramfs-tools initramfs-tools-core grub-pc grub-efi-amd64
+  linux-firmware`.
+- **`INITRAMFS_MODULES`** — `/etc/initramfs-tools/modules` entries
+  (storage + crypto essentials: sd_mod/sr_mod/usb_storage/uas/nvme/
+  ahci/mmc/virtio/btrfs/ext4/xfs/zstd…).
+- **`KernelParams`** — root spec + **`ro` default** (Ubuntu/Debian
+  convention, unlike Arch's `rw`) + extra `K=V`; whitespace rejected.
+- **`install_plan`** — ordered `InstallStep`s: apt install →
+  initramfs modules write → `update-initramfs -u -k all` →
+  `update-grub` (kernelstub noted for Ubuntu Core) → bootloader
+  cmdline.
+- **`render_initramfs_modules`/`render_apt_step`** — command/file text.
+
+## CLI
+
+```sh
+sigmaos-kernel-ubuntu params 'UUID=1234-ABCD' --extra quiet --extra splash
+sigmaos-kernel-ubuntu plan 'UUID=x' --rw
+sigmaos-kernel-ubuntu modules|conf|packages|demo
+```
+
+## Honest limits
+
+Plan/config *generation* only — does not run apt, update-initramfs,
+or update-grub. Replaces the previous placeholder `State` machine
+with a real tested implementation.
 
 ## Build & Test
 
 ```sh
-(no build recipe — see AGENTS.md)
+cargo build
+cargo test
+cargo clippy --all-targets --all-features -- -D warnings
+cargo fmt --all -- --check
 ```
 
-Part of the SigmaOS multi-repository component ecosystem.
+Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
+multi-repository component ecosystem.
 
-## What's next
+## License
 
-- Declared next milestone: Integration with system profile
-- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
-- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
-
-## See Also
-
-- [SigmaOS-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel) — Kernel interface for SigmaOS userspace — read-only inspection: release/version, boot cmdline, loaded modules, sysctl params, feature probes (namespaces, cgroups, eBPF, io_uring, LSM)
-- [SigmaOS-system-profile](https://github.com/AaryanSinghChauhan09/SigmaOS-system-profile) — system profiles
-- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
+GPL-3.0-or-later — see [LICENSE](LICENSE).

@@ -5,13 +5,13 @@
 ## 1. Current Working Status
 
 - **Description:** Ubuntu kernel meta-component for SigmaOS fallback compatibility.
-- **Working State:** **Implemented (Tests Missing/Unverified)**
+- **Working State:** **Implemented (Tests Passing)**
 - **Component Metadata:** Name `sigmaos-kernel-ubuntu` · Version `6.8.0-generic` · Kind `kernel` · Category `sigmaos`
 - **Declared Maturity:** `Stable` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
-- **Test Evidence:** Component builds and functions correctly
-- **Next Milestone:** Integration with system profile
-- **Primary Language & Build:** `Shell / Config` (no build manifest)
-- **Codebase Footprint:** 1 source file(s), 73 non-empty LOC, 0 dedicated test file(s), Unit/Inline Tests: No
+- **Test Evidence:** 6 tests green; CLI e2e verified (params/plan/modules/conf/packages/demo); cargo clippy -D warnings clean
+- **Next Milestone:** kernel flavor variants (hwe/lowlatency), dracut backend, kernelstub option, live patching
+- **Primary Language & Build:** `Rust` (Cargo.toml + src/)
+- **Codebase Footprint:** Rust lib+bin, profile.rs + 6 unit tests
 - **CI Workflows:** `ci.yml`
 - **Git State:** Branch `main` · Remote `https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-ubuntu.git` · Last Commit: `dd829d0 (2026-12-07) Harden CI: least-privilege permissions, concurrency, job timeout` · Dirty Paths: 2
 

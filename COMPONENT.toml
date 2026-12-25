@@ -8,9 +8,9 @@ kind = "kernel"
 version = "6.8.0-generic"
 format = "deb-pkg"
 id = "sigmaos-kernel-ubuntu"
-language = "shell"
+language = "rust"
 license = "GPL-3.0-or-later"
-description = "Ubuntu kernel meta-component for SigmaOS fallback compatibility."
+description = "Ubuntu kernel meta-component: apt package plan, initramfs-tools modules, kernel cmdline"
 
 [component.metadata]
 category = "sigmaos"
@@ -18,12 +18,12 @@ branch = "main"
 docs = "github-wiki"
 
 [contract]
-provides = ["kernel"]
+provides = ["kernel", "ubuntu-kernel-profile", "initramfs-plan", "kernel-cmdline"]
 depends_on = []
 
 [maturity]
-status = "Stable"
-test_evidence = "Component builds and functions correctly"
-next_milestone = "Integration with system profile"
+status = "Beta"
+test_evidence = "6 tests green; CLI e2e verified (params/plan/modules/conf/packages/demo)"
+next_milestone = "kernel flavor variants (hwe/lowlatency), dracut backend, kernelstub option, live patching"
 
 # ---
