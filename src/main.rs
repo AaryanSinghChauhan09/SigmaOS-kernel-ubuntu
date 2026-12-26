@@ -65,6 +65,14 @@ fn print_plan(p: &KernelParams) {
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.iter().any(|a| a == "-h" || a == "--help") {
+        println!("usage: kernel-ubuntu params|plan <root> [--rw] [--extra K=V]... | modules|conf|packages|demo | --version");
+        return ExitCode::SUCCESS;
+    }
+    if args.iter().any(|a| a == "-V" || a == "--version") {
+        println!("sigmaos-kernel-ubuntu {}", env!("CARGO_PKG_VERSION"));
+        return ExitCode::SUCCESS;
+    }
     let Some(cmd) = args.first().map(String::as_str) else {
         eprintln!("usage: kernel-ubuntu params|plan <root> [--rw] [--extra K=V]... | modules|conf|packages|demo");
         return ExitCode::from(2);
